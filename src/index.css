@@ -1,0 +1,356 @@
+/* =========================================================
+   STUDENT SCOREBOARD – LIGHT THEME FIXED HEADER VERSION
+   Add New Student Box Above Scoreboard + Fixed Header
+   ========================================================= */
+
+/* ── Root Variables ─────────────────────────────────────── */
+:root {
+  --clr-bg: #f4f8ff;
+  --clr-surface: #ffffff;
+  --clr-surface-alt: #eef4ff;
+  --clr-border: #d9e6ff;
+
+  --clr-text: #1f2d3d;
+  --clr-text-muted: #6b7a90;
+
+  --clr-accent: #4a90ff;
+  --clr-accent-light: #dcebff;
+
+  --clr-pass: #22b573;
+  --clr-pass-bg: #e9fff4;
+
+  --clr-fail: #ff6b6b;
+  --clr-fail-bg: #ffecec;
+
+  --clr-row-pass: #f7fffb;
+  --clr-row-fail: #fff8f8;
+
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-card: 0 8px 24px rgba(74, 144, 255, 0.08);
+  --shadow-btn: 0 4px 14px rgba(74, 144, 255, 0.22);
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Body ──────────────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, #f4f8ff, #eef5ff, #ffffff);
+  color: var(--clr-text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ── App Wrapper ───────────────────────────────────────── */
+.app-wrapper {
+  min-height: 100vh;
+}
+
+/* ── Fixed Header ──────────────────────────────────────── */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--clr-border);
+  box-shadow: 0 4px 18px rgba(74, 144, 255, 0.08);
+  padding: 18px 32px;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--clr-accent), #7db2ff);
+  color: white;
+  font-size: 1.8rem;
+  box-shadow: var(--shadow-btn);
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--clr-text);
+}
+
+.header-subtitle {
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  margin-top: 4px;
+}
+
+/* ── Main Content ──────────────────────────────────────── */
+.main-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 130px 24px 60px; /* top padding for fixed header */
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Add Student Form FIRST ────────────────────────────── */
+.form-section {
+  order: 1;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-card);
+}
+
+.form-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--clr-accent);
+  margin-bottom: 24px;
+}
+
+/* ── Form Layout ───────────────────────────────────────── */
+.add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+}
+
+.form-input {
+  padding: 12px 14px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  background: var(--clr-surface-alt);
+  font-size: 0.95rem;
+  color: var(--clr-text);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 4px var(--clr-accent-light);
+}
+
+/* ── Add Button ────────────────────────────────────────── */
+.btn-add {
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--clr-accent), #7db2ff);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 48px;
+  box-shadow: var(--shadow-btn);
+  transition: 0.25s ease;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #3c82f6, #6ea8ff);
+}
+
+/* ── Summary Bar SECOND ────────────────────────────────── */
+.summary-bar {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.summary-item {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.summary-item strong {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.summary-item.pass strong {
+  color: var(--clr-pass);
+}
+
+.summary-item.fail strong {
+  color: var(--clr-fail);
+}
+
+/* ── Scoreboard THIRD ──────────────────────────────────── */
+.table-wrapper {
+  order: 3;
+  background: var(--clr-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--clr-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Table ─────────────────────────────────────────────── */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.score-table thead {
+  background: linear-gradient(135deg, var(--clr-accent), #7db2ff);
+}
+
+.score-table thead th {
+  padding: 16px;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+.score-table tbody tr {
+  border-bottom: 1px solid var(--clr-border);
+  transition: background 0.2s ease;
+}
+
+.score-table tbody tr:hover {
+  background: rgba(74, 144, 255, 0.06);
+}
+
+.row-pass {
+  background: var(--clr-row-pass);
+}
+
+.row-fail {
+  background: var(--clr-row-fail);
+}
+
+/* ── Table Cells ───────────────────────────────────────── */
+.cell-index,
+.cell-name,
+.cell-score,
+.cell-status {
+  padding: 16px;
+}
+
+.cell-index {
+  text-align: center;
+  font-weight: 700;
+  color: var(--clr-accent);
+}
+
+/* ── Score Input ───────────────────────────────────────── */
+.score-input {
+  width: 90px;
+  padding: 10px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  background: var(--clr-surface-alt);
+  text-align: center;
+}
+
+.score-input:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+}
+
+/* ── Status Badge ──────────────────────────────────────── */
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-pass {
+  background: var(--clr-pass-bg);
+  color: var(--clr-pass);
+}
+
+.status-fail {
+  background: var(--clr-fail-bg);
+  color: var(--clr-fail);
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header-title {
+    font-size: 1.6rem;
+  }
+
+  .main-content {
+    padding: 140px 16px 50px;
+  }
+
+  .add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-add {
+    width: 100%;
+  }
+
+  .summary-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .score-table thead th,
+  .cell-index,
+  .cell-name,
+  .cell-score,
+  .cell-status {
+    padding: 12px;
+  }
+}
